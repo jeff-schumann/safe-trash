@@ -287,14 +287,18 @@ fn recursive_flags_are_accepted_and_double_dash_allows_dash_paths() {
     let layout = TestLayout::new();
     let source = layout.work.join("-important");
     fs::write(&source, "important").unwrap();
+    fs::write(layout.work.join("list"), "list").unwrap();
+    fs::write(layout.work.join("restore"), "restore").unwrap();
 
     layout
         .command()
-        .args(["-rR", "--", "-important"])
+        .args(["-rR", "--", "-important", "list", "restore"])
         .assert()
         .success();
 
     assert!(!source.exists());
+    assert!(!layout.work.join("list").exists());
+    assert!(!layout.work.join("restore").exists());
 }
 
 #[test]
